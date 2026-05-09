@@ -1,7 +1,7 @@
 import type { TestStatus } from '@/types'
 
 interface BadgeProps {
-  status: TestStatus | 'gold' | 'neutral'
+  status: TestStatus | 'gold' | 'nmr' | 'neutral'
   className?: string
 }
 
@@ -17,6 +17,10 @@ const statusConfig = {
   gold: {
     label: '8-Level Gold',
     className: 'bg-gold-bg text-gold border border-gold/35',
+  },
+  nmr: {
+    label: 'NMR Pass',
+    className: 'bg-pass-bg text-pass border border-pass/30',
   },
   neutral: {
     label: 'Neutral',

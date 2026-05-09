@@ -1,15 +1,67 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import { Badge } from '@/components/ui/Badge'
 import { RECENT_PRODUCTS } from '@/utils/products'
+import { supabase } from '@/lib/supabase'
+import type { Product } from '@/types'
 
 gsap.registerPlugin(ScrollTrigger)
 
+function formatTestDate(dateStr: string | null): string {
+  if (!dateStr) return ''
+  if (dateStr.includes(' ')) return dateStr
+  const d = new Date(dateStr)
+  return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })
+}
+
+function mapStatus(s: string | null): Product['status'] {
+  if (s === 'pass' || s === 'fail') return s
+  return 'pass'
+}
+
 export function RecentResults() {
   const containerRef = useRef<HTMLElement>(null)
+  const [products, setProducts] = useState<Product[]>(RECENT_PRODUCTS)
+  const [totalCount, setTotalCount] = useState(217)
+
+  useEffect(() => {
+    async function fetchRecent() {
+      const { data, error } = await supabase
+        .from('products')
+        .select(`
+          id, name, slug, category, status, test_date, created_at,
+          brand:brands(name)
+        `)
+        .eq('is_published', true)
+        .order('created_at', { ascending: false })
+        .limit(8)
+
+      if (error || !data || data.length === 0) return
+
+      setProducts(
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (data as any[]).map((p) => ({
+          brand: p.brand?.name ?? '',
+          name: p.name,
+          category: p.category ?? '',
+          status: mapStatus(p.status),
+          date: formatTestDate(p.test_date ?? p.created_at),
+          slug: p.slug,
+        })),
+      )
+
+      const { count } = await supabase
+        .from('products')
+        .select('id', { count: 'exact', head: true })
+        .eq('is_published', true)
+      if (count) setTotalCount(count)
+    }
+
+    fetchRecent()
+  }, [])
 
   useGSAP(
     () => {
@@ -61,14 +113,14 @@ export function RecentResults() {
             to="/results"
             className="relative inline-flex items-center gap-1.5 font-medium text-ink group"
           >
-            View all 217 results →
+            View all {totalCount} results →
             <span className="absolute bottom-0 left-0 right-0 h-px bg-current origin-left transition-transform duration-300 scale-x-[0.4] group-hover:scale-x-100" />
           </Link>
         </div>
 
         {/* Product cards grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {RECENT_PRODUCTS.map((product) => (
+          {products.map((product) => (
             <Link
               key={product.slug}
               to={`/results/${product.slug}`}
@@ -77,7 +129,6 @@ export function RecentResults() {
             >
               {/* Product image placeholder */}
               <div className="aspect-square bg-bg-warm rounded-lg relative overflow-hidden flex items-center justify-center">
-                {/* Diagonal stripe pattern — design decision: visual texture for image placeholder */}
                 <div
                   className="absolute inset-0"
                   style={{
@@ -86,7 +137,6 @@ export function RecentResults() {
                   }}
                 />
                 <div className="relative font-mono text-[11px] text-ink-muted text-center p-2 leading-[1.5]">
-                  {/* Replace: product-{product.slug}.jpg — product shot on white background */}
                   PRODUCT SHOT
                   <br />
                   {product.brand} · {product.name.split('·')[0].trim()}
