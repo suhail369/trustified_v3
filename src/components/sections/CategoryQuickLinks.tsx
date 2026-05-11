@@ -1,10 +1,4 @@
-import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import ScrollTrigger from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const CATEGORIES = [
   {
@@ -75,42 +69,11 @@ const CATEGORIES = [
 ]
 
 export function CategoryQuickLinks() {
-  const containerRef = useRef<HTMLElement>(null)
-
-  useGSAP(
-    () => {
-      const head = containerRef.current?.querySelector('[data-head]')
-      const cards = containerRef.current?.querySelectorAll('[data-card]')
-
-      if (head) {
-        gsap.from(head, {
-          opacity: 0,
-          y: 20,
-          duration: 0.5,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: head, start: 'top 85%', once: true },
-        })
-      }
-
-      if (cards?.length) {
-        gsap.from(cards, {
-          opacity: 0,
-          y: 24,
-          duration: 0.5,
-          stagger: { each: 0.07, from: 'start' },
-          ease: 'power2.out',
-          scrollTrigger: { trigger: cards[0], start: 'top 80%', once: true },
-        })
-      }
-    },
-    { scope: containerRef, dependencies: [] },
-  )
-
   return (
-    <section ref={containerRef} className="py-20">
+    <section className="py-20">
       <div className="wrap">
         {/* Section header */}
-        <div data-head className="flex justify-between items-end gap-8 mb-10 flex-wrap">
+        <div className="flex justify-between items-end gap-8 mb-10 flex-wrap">
           <div>
             <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] uppercase text-ink-muted mb-3.5">
               <span className="inline-block w-6 h-px bg-ink-muted" />
@@ -138,7 +101,6 @@ export function CategoryQuickLinks() {
             <Link
               key={cat.slug}
               to={`/results?cat=${cat.slug}`}
-              data-card
               className="group flex flex-col gap-4 bg-surface border border-line rounded-md p-6 transition-all duration-200 hover:-translate-y-px hover:border-ink"
             >
               {/* Icon */}

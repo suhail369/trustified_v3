@@ -22,7 +22,7 @@ const variantClasses: Record<Variant, string> = {
   ghost:
     'bg-transparent text-ink border border-transparent hover:bg-accent-soft',
   link:
-    'relative inline-flex items-center gap-1.5 font-medium text-ink p-1 h-auto border-none bg-transparent underline-link',
+    'underline-link inline-flex items-center gap-1.5 font-medium text-ink p-1 h-auto border-none bg-transparent',
 }
 
 const sizeClasses: Record<Size, string> = {
@@ -47,7 +47,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const handlers = magnetic ? magneticHandlers : {}
 
     const base =
-      'inline-flex items-center justify-center gap-2 rounded-sm font-medium leading-none transition-all duration-150 whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2'
+      'inline-flex items-center justify-center gap-2 rounded-sm font-medium leading-none tracking-[-0.005em] whitespace-nowrap select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 [transition:all_0.16s_cubic-bezier(.2,.7,.2,1)]'
 
     const cls = [
       base,

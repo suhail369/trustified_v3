@@ -62,14 +62,14 @@ export function AppCTA() {
             <div className="flex gap-3 flex-wrap mt-6">
               <Link
                 to="/app"
-                className="inline-flex items-center justify-center h-11 px-[22px] rounded-sm border text-[15px] font-medium transition-all"
+                className="inline-flex items-center justify-center h-11 px-[22px] rounded-sm border text-[15px] font-medium tracking-[-0.005em] [transition:all_0.16s_cubic-bezier(.2,.7,.2,1)] hover:bg-[#F4EFDF] hover:text-ink hover:border-[#F4EFDF]"
                 style={{ color: '#F4EFDF', borderColor: '#F4EFDF' }}
               >
                 App Store
               </Link>
               <Link
                 to="/app"
-                className="inline-flex items-center justify-center h-11 px-[22px] rounded-sm border text-[15px] font-medium transition-all"
+                className="inline-flex items-center justify-center h-11 px-[22px] rounded-sm border text-[15px] font-medium tracking-[-0.005em] [transition:all_0.16s_cubic-bezier(.2,.7,.2,1)] hover:bg-[#F4EFDF] hover:text-ink hover:border-[#F4EFDF]"
                 style={{ color: '#F4EFDF', borderColor: '#F4EFDF' }}
               >
                 Google Play

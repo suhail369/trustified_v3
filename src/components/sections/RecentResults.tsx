@@ -1,14 +1,9 @@
-import { useRef, useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { useGSAP } from '@gsap/react'
-import gsap from 'gsap'
-import ScrollTrigger from 'gsap/ScrollTrigger'
 import { Badge } from '@/components/ui/Badge'
 import { RECENT_PRODUCTS } from '@/utils/products'
 import { supabase } from '@/lib/supabase'
 import type { Product } from '@/types'
-
-gsap.registerPlugin(ScrollTrigger)
 
 function formatTestDate(dateStr: string | null): string {
   if (!dateStr) return ''
@@ -23,7 +18,6 @@ function mapStatus(s: string | null): Product['status'] {
 }
 
 export function RecentResults() {
-  const containerRef = useRef<HTMLElement>(null)
   const [products, setProducts] = useState<Product[]>(RECENT_PRODUCTS)
   const [totalCount, setTotalCount] = useState(217)
 
@@ -63,40 +57,11 @@ export function RecentResults() {
     fetchRecent()
   }, [])
 
-  useGSAP(
-    () => {
-      const head = containerRef.current?.querySelector('[data-head]')
-      const cards = containerRef.current?.querySelectorAll('[data-card]')
-
-      if (head) {
-        gsap.from(head, {
-          opacity: 0,
-          y: 24,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: head, start: 'top 80%', once: true },
-        })
-      }
-
-      if (cards?.length) {
-        gsap.from(cards, {
-          opacity: 0,
-          y: 24,
-          duration: 0.6,
-          stagger: { each: 0.08, from: 'start' },
-          ease: 'power2.out',
-          scrollTrigger: { trigger: cards[0], start: 'top 80%', once: true },
-        })
-      }
-    },
-    { scope: containerRef, dependencies: [] },
-  )
-
   return (
-    <section ref={containerRef} className="py-[120px] bg-bg-warm">
+    <section className="py-[120px] bg-bg-warm">
       <div className="wrap">
         {/* Section header */}
-        <div data-head className="flex justify-between items-end gap-8 mb-12 flex-wrap">
+        <div className="flex justify-between items-end gap-8 mb-12 flex-wrap">
           <div style={{ maxWidth: '640px' }}>
             <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.12em] uppercase text-ink-muted mb-3.5">
               <span className="inline-block w-6 h-px bg-ink-muted" />
@@ -124,7 +89,7 @@ export function RecentResults() {
             <Link
               key={product.slug}
               to={`/results/${product.slug}`}
-              data-card
+
               className="group flex flex-col gap-3.5 bg-surface border border-line rounded-md p-5 transition-all duration-200 hover:-translate-y-px hover:border-ink"
             >
               {/* Product image placeholder */}
