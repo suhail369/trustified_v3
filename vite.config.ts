@@ -9,4 +9,16 @@ export default defineConfig({
       '@': '/src',
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('gsap')) return 'gsap'
+            return 'vendor'
+          }
+        },
+      },
+    },
+  },
 })
