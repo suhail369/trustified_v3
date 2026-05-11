@@ -160,6 +160,17 @@ p {
   margin: 0 0 1em;
 }
 
+/* Lock SVG stroke to currentColor and prevent hover color inheritance */
+svg {
+  stroke: currentColor;
+}
+
+/* Specifically prevent text-color changes from affecting SVG icons on hover */
+button:hover svg,
+a:hover svg {
+  stroke: currentColor !important;
+}
+
 /* Marquee animation */
 @keyframes marquee {
   from {

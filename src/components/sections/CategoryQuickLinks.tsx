@@ -105,7 +105,7 @@ export function CategoryQuickLinks() {
             >
               {/* Icon */}
               <div
-                className="w-11 h-11 rounded-[8px] grid place-items-center text-accent flex-shrink-0 transition-colors duration-150 group-hover:bg-accent group-hover:text-white"
+                className="w-11 h-11 rounded-[8px] grid place-items-center text-accent flex-shrink-0 transition-colors duration-150 group-hover:bg-accent group-hover:[color:var(--color-accent-hover)]"
                 style={{ background: 'var(--accent-soft)' }}
               >
                 {cat.icon}
